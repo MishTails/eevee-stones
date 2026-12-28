@@ -27,7 +27,13 @@ jobs:
                 const { data } = await github.rest.pulls.list({
                   owner, repo, state: "open", head: `${owner}:${branch}`,
                 });
-                if (data.length > 0) return data[0].number;
+                  if (data.length > 0) {
+                    // GitHub needs a moment to link a new pull request to its
+                    // commit. QA Wolf skips the deployment if it can't see that link.
+                    const age = Date.now() - new Date(data[0].created_at);
+                    if (age < 60_000) await new Promise((resolve) => setTimeout(resolve, 60_000 - age));
+                    return data[0].number;
+                  }
                 await new Promise((resolve) => setTimeout(resolve, 10_000));
               }
             }
