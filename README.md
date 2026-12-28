@@ -34,6 +34,8 @@ Open the address it prints, usually http://localhost:5173.
 | Leaf Stone | Leafeon |
 | Ice Stone | Glaceon |
 
+Soon we will add Day/Night for Espeon and Umbreon
+
 - The five wishes always come in the same order: Water, Fire, Thunder, Leaf, Ice.
 - A granted wish is worth 10 points. Each wish granted right after another earns 5 more. A perfect game scores 70.
 - The wrong stone still evolves Eevee, but scores nothing and ends the streak.
