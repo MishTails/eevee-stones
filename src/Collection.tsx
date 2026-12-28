@@ -13,6 +13,7 @@ export function Collection({ collection, onClear }: Props) {
       <p>
         {collection.length} of {STONES.length} evolutions discovered
       </p>
+      <p>Grant wishes to discover more.</p>
       {message && (
         <p role="status" className="good">
           {message}
