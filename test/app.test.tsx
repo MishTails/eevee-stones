@@ -13,6 +13,7 @@ const click = (name: string | RegExp) => userEvent.click(screen.getByRole("butto
 async function give(stone: string) {
   await click(new RegExp(`^${stone} Stone`));
   await click(`Give the ${stone} Stone`);
+  await click("Yes, evolve");
 }
 
 it("plays a perfect game", async () => {
@@ -31,6 +32,21 @@ it("plays a perfect game", async () => {
   await click("Play again");
   expect(screen.getByText("Eevee 1 of 5")).toBeTruthy();
   expect(screen.getByText("Score: 0")).toBeTruthy();
+});
+
+it("asks before evolving, and lets the player pick another stone", async () => {
+  render(<App />);
+  await click(/^Fire Stone/);
+  await click("Give the Fire Stone");
+  expect(screen.getByRole("heading", { name: "Are you sure?" })).toBeTruthy();
+  await click("Pick another stone");
+
+  expect(screen.getByText("Eevee 1 of 5")).toBeTruthy();
+  expect(screen.getByText("Score: 0")).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Collection (0/5)" })).toBeTruthy();
+
+  await give("Water");
+  expect(screen.getByText("Wish granted! +10 points")).toBeTruthy();
 });
 
 it("explains a wrong choice", async () => {
