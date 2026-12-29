@@ -62,12 +62,17 @@ it("keeps the collection after a reload, until it is cleared", async () => {
   await give("Water");
   unmount();
 
-  render(<App />);
+  const reloaded = render(<App />);
   await click("Collection (1/5)");
   expect(screen.getByRole("heading", { name: "Vaporeon" })).toBeTruthy();
   await click("Clear collection");
   expect(screen.getByText("Your collection was cleared.")).toBeTruthy();
   expect(screen.getByText("0 of 5 evolutions discovered")).toBeTruthy();
+  reloaded.unmount();
+
+  render(<App />);
+  await click("Collection (0/5)");
+  expect(screen.queryByRole("heading", { name: "Vaporeon" })).toBeNull();
 });
 
 it("returns to the same Eevee after a look at the collection", async () => {

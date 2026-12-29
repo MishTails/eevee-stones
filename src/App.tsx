@@ -44,7 +44,7 @@ export function App() {
             onViewCollection={() => setView("collection")}
           />
         ) : (
-          <Collection collection={collection} onClear={() => setCollection([])} />
+          <Collection collection={collection} onClear={() => updateCollection([])} />
         )}
       </main>
 
