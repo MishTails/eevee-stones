@@ -10,6 +10,8 @@ export function App() {
   const [showResult, setShowResult] = useState(false);
   const [collection, setCollection] = useState<StoneId[]>(loadCollection);
 
+  const playing = view === "play";
+
   function updateCollection(next: StoneId[]) {
     setCollection(next);
     saveCollection(next);
@@ -21,7 +23,7 @@ export function App() {
         <div className="bar">
           <p className="brand">Eevee and the Evolution Stones</p>
           <nav aria-label="Main">
-            <button aria-current={view === "play" ? "page" : undefined} onClick={() => setView("play")}>
+            <button aria-current={playing ? "page" : undefined} onClick={() => setView("play")}>
               Play
             </button>
             <button aria-current={view === "collection" ? "page" : undefined} onClick={() => setView("collection")}>
@@ -32,7 +34,7 @@ export function App() {
       </header>
 
       <main>
-        {view === "play" ? (
+        {playing ? (
           <Play
             turns={turns}
             showResult={showResult}
@@ -42,7 +44,7 @@ export function App() {
             onViewCollection={() => setView("collection")}
           />
         ) : (
-          <Collection collection={collection} onClear={() => updateCollection([])} />
+          <Collection collection={collection} onClear={() => setCollection([])} />
         )}
       </main>
 

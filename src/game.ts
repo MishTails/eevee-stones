@@ -53,11 +53,11 @@ export function giveStone(turns: Turn[], stone: StoneId): Turn[] {
 }
 
 export function score(turns: Turn[]): number {
-  return turns.reduce((total, turn) => total + turn.points, 0);
+  return turns.reduce((total, { points }) => total + points, 0);
 }
 
 export function wishesGranted(turns: Turn[]): number {
-  return turns.filter((turn) => turn.granted).length;
+  return turns.filter(({ granted }) => granted).length;
 }
 
 export function rank(turns: Turn[]): string {
