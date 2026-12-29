@@ -27,7 +27,8 @@ export function Play({ turns, showResult, onShowResult, onTurns, onEvolved, onVi
   const [confirming, setConfirming] = useState(false);
 
   const last = turns.at(-1);
-  const finished = turns.length === WISHES.length && !showResult;
+  const allPlayed = turns.length === WISHES.length;
+  const finished = allPlayed && !showResult;
 
   function pickAnother() {
     setSelected(null);
@@ -76,7 +77,7 @@ export function Play({ turns, showResult, onShowResult, onTurns, onEvolved, onVi
             : `That wasn't the wish. This Eevee hoped for the ${findStone(last.wish.stone).name}.`}
         </p>
         <button className="primary" onClick={() => onShowResult(false)}>
-          {turns.length === WISHES.length ? "See final score" : "Next Eevee"}
+          {allPlayed ? "See final score" : "Next Eevee"}
         </button>
       </section>
     );
